@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fb">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Preferencias de empresa · FEM · Colegio Miralmonte</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e534f'/%3E%3Cpath d='M5 30 14 10 23 30H5Z' fill='%235fe1c7'/%3E%3Cpath d='M17 30 26 10 35 30Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="empresas.js"></script>
+  <script defer src="pdf.js"></script>
+  <script defer src="preferencias.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pdf" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 14v3"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12h-2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 44 38" aria-hidden="true"><path fill="#008172" d="M0 34 14 4 28 34Z"/><path fill="#152e4e" d="M16 34 30 4 44 34Z"/><path fill="#61d6b7" d="M16 34 22 21.14 28 34Z"/></svg>
+        <span>Colegio Miralmonte</span>
+      </div>
+      <span class="year">Curso 2026/27</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Formación en empresa · FEM</p>
+        <h1>Preferencias de empresa</h1>
+        <p id="subtitle">Ordena todas las empresas de mayor a menor preferencia.</p>
+      </div>
+      <svg class="skyline" aria-hidden="true" viewBox="0 0 318 127" fill="none">
+        <path d="M6 116H312" stroke="#b8cbd3" stroke-width="2"/>
+        <circle cx="221" cy="50" r="44" fill="#c6f2e7"/>
+        <path d="M21 115 83 63l29 23 32-27 56 56Z" fill="#dde9ef"/>
+        <path d="M54 115h215" stroke="#21466b" stroke-width="2"/>
+        <g stroke="#21466b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M88 115V69l51-15v61ZM139 54l21 8v53h-21Z" fill="#fff"/>
+          <path d="M98 76h9m8-3h10M98 87h9m8-2h10M98 98h9m8 0h10"/>
+          <path d="M152 115V23l49-11v103ZM201 12l18 11v92h-18Z" fill="#fff"/>
+          <path d="M165 31v54m12-57v54m12-57v54" stroke="#008172" stroke-width="4"/>
+          <path d="M173 115V94h14v21m16 0V70h45v45Z" fill="#f3fbfa"/>
+          <path d="M215 79v8m10-8v8m10-8v8m-20 9v8m10-8v8m10-8v8"/>
+          <path d="M67 115V96m202 19V89" />
+          <path d="M54 89c0-7 6-24 13-24s13 17 13 24a13 13 0 1 1-26 0Zm200-4c0-8 7-29 15-29s15 21 15 29a15 15 0 1 1-30 0Z" fill="#6bd7be"/>
+          <path d="M67 87v14m202-21v19M42 43h19m183-11h23m-6 9h18" />
+        </g>
+      </svg>
+    </div>
+    <noscript>Activa JavaScript para ordenar las empresas y descargar el PDF.</noscript>
+    <p class="error" id="fatal" role="alert" hidden></p>
+    <form novalidate autocomplete="off" id="sheet" hidden>
+      <aside class="paper">
+        <div class="identity">
+          <label for="student">Nombre y apellidos</label>
+          <input id="student" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="120" required aria-describedby="name-error" placeholder="Escribe tu nombre completo">
+          <p class="error" id="name-error" role="alert" hidden></p>
+        </div>
+        <a class="skip" href="#first">Ir al orden de las empresas</a>
+        <div class="download" id="download">
+          <label class="verify"><input type="checkbox" id="reviewed" aria-describedby="review-error" autocomplete="off"><span id="review-label">He revisado el orden completo.</span></label>
+          <p class="error" id="review-error" role="alert" hidden></p>
+          <button type="submit" class="primary"><svg aria-hidden="true"><use href="#pdf"/></svg>Descargar PDF</button>
+          <p id="result" aria-live="polite" hidden></p>
+          <p class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>El PDF se crea en tu dispositivo. Esta página no guarda ni envía tus datos.</p>
+        </div>
+        <p class="notice">El orden de preferencia no reserva ni garantiza una plaza.</p>
+      </aside>
+      <section id="first" tabindex="-1" class="ranking" aria-labelledby="heading">
+        <div class="tools">
+          <div class="tool-row">
+            <h2 id="heading">Tu orden de preferencia</h2>
+            <button type="button" class="undo" disabled id="undo"><svg aria-hidden="true"><use href="#undo"/></svg>Deshacer</button>
+          </div>
+          <p id="guide">Pulsa un número para cambiar de puesto o usa las flechas.</p>
+          <p class="status" id="rank-status"></p>
+        </div>
+        <a class="skip" href="#reviewed">Ir a la descarga del PDF</a>
+        <ol id="list"></ol>
+        <div class="end">
+          <button id="restart" class="reset" type="button" disabled>Volver al orden alfabético</button>
+          <a class="back" href="#student">Ir al nombre</a>
+        </div>
+      </section>
+    </form>
+    <div class="sr" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <template id="row">
+    <li>
+      <span class="position"><select></select><svg aria-hidden="true"><use href="#down"/></svg></span>
+      <span class="company"></span>
+      <span class="move">
+        <button type="button" data-move="-1"><svg aria-hidden="true"><use href="#up"/></svg></button>
+        <button type="button" data-move="1"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      </span>
+    </li>
+  </template>
+</body>
+</html>
