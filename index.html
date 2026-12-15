@@ -9,10 +9,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>Preferencias de empresa · FEM · Colegio Miralmonte</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e534f'/%3E%3Cpath d='M5 30 14 10 23 30H5Z' fill='%235fe1c7'/%3E%3Cpath d='M17 30 26 10 35 30Z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estilos.css?v=curso-1">
   <script defer src="empresas.js"></script>
   <script defer src="pdf.js"></script>
-  <script defer src="preferencias.js"></script>
+  <script defer src="preferencias.js?v=curso-1"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -61,16 +61,25 @@
     <form novalidate autocomplete="off" id="sheet" hidden>
       <aside class="paper">
         <div class="identity">
-          <label for="student">Nombre y apellidos</label>
+          <label for="student">Nombre y apellidos <span class="required">Obligatorio</span></label>
           <input id="student" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="120" required aria-describedby="name-error" placeholder="Escribe tu nombre completo">
           <p class="error" id="name-error" role="alert" hidden></p>
         </div>
         <a class="skip" href="#first">Ir al orden de las empresas</a>
-        <div class="download" id="download">
-          <label class="verify"><input type="checkbox" id="reviewed" aria-describedby="review-error" autocomplete="off"><span id="review-label">He revisado el orden completo.</span></label>
+        <div class="download" id="download" tabindex="-1">
+          <fieldset id="cycles" aria-describedby="cycle-error">
+            <legend>¿Qué ciclo cursas? <span class="required">Obligatorio</span></legend>
+            <div class="cycle-options">
+              <label><input type="radio" name="cycle" value="DAM" required> DAM</label>
+              <label><input type="radio" name="cycle" value="DAW" required> DAW</label>
+            </div>
+            <p class="error" id="cycle-error" role="alert" hidden></p>
+          </fieldset>
+          <label class="verify"><input type="checkbox" id="reviewed" required aria-describedby="review-error" autocomplete="off"><span id="review-label">He revisado el orden completo.</span></label>
           <p class="error" id="review-error" role="alert" hidden></p>
           <button type="submit" class="primary"><svg aria-hidden="true"><use href="#pdf"/></svg>Descargar y entregar PDF</button>
-          <p id="result" aria-live="polite" hidden></p>
+          <p class="school-hint">Si Google te pide iniciar sesión, usa tu cuenta del colegio.</p>
+          <p id="result" role="status" aria-live="polite" hidden></p>
         </div>
       </aside>
       <section id="first" tabindex="-1" class="ranking" aria-labelledby="heading">
@@ -82,7 +91,7 @@
           <p id="guide">Pulsa un número para cambiar de puesto o usa las flechas.</p>
           <p class="status" id="rank-status"></p>
         </div>
-        <a class="skip" href="#reviewed">Ir a la descarga del PDF</a>
+        <a class="skip" href="#download">Ir a la descarga del PDF</a>
         <ol id="list"></ol>
         <div class="end">
           <button id="restart" class="reset" type="button" disabled>Restablecer el orden inicial</button>
@@ -102,14 +111,5 @@
       </span>
     </li>
   </template>
-  <dialog id="fem-delivery" aria-labelledby="fem-delivery-title" class="paper">
-    <h2 id="fem-delivery-title">¿Qué ciclo cursas?</h2>
-    <p>Elige tu ciclo para descargar el PDF y entregar esa misma copia a coordinación. Si Google te pide iniciar sesión, usa tu cuenta del colegio.</p>
-    <button class="primary" type="button" data-fem-cycle="DAM">Soy de DAM</button>
-    <button class="primary" type="button" data-fem-cycle="DAW">Soy de DAW</button>
-    <p id="fem-delivery-status" role="status" aria-live="polite"></p>
-    <button type="button" id="fem-delivery-manual">Solo descargar</button>
-    <button type="button" id="fem-delivery-cancel">Cancelar</button>
-  </dialog>
 </body>
 </html>

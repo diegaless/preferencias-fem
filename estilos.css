@@ -41,7 +41,16 @@ form {display:grid; grid-template-columns:minmax(0,1.9fr) minmax(20rem,1fr); gri
 .notice {color:var(--muted); margin:0 1.65rem 1.35rem; font-size:.9rem}
 .identity,.download,.tools {padding:1.45rem 1.65rem}
 .identity {border-bottom:1px solid var(--line)}
-.identity label {display:block; margin-bottom:.65rem; font-weight:670; font-size:1.05rem; letter-spacing:-.015em}
+.identity label,#cycles legend {display:block; margin-bottom:.65rem; font-weight:670; font-size:1.05rem; letter-spacing:-.015em}
+.required {color:var(--muted); font-size:.79rem; font-weight:530; letter-spacing:0; margin-left:.18rem}
+#cycles {border:0; margin:0 0 1.2rem; padding:0; min-inline-size:0}
+#cycles legend {padding:0}
+.cycle-options {display:flex; gap:.7rem}
+.cycle-options label {display:flex; flex:1; align-items:center; justify-content:center; gap:.6rem; min-height:3rem; border:1px solid #afbfce; border-radius:.65rem; cursor:pointer; font-weight:670; touch-action:manipulation}
+.cycle-options input {accent-color:var(--green); width:1.15rem; height:1.15rem; margin:0; cursor:pointer}
+.cycle-options label:has(:checked) {color:var(--green); background:var(--mint); border-color:var(--green)}
+#cycles[aria-invalid=true] label {border-color:#b52032}
+.school-hint {font-size:.875rem; color:var(--muted); margin-top:.75rem}
 #student {width:100%; min-height:3.1rem; border:1px solid #afbfce; background:white; border-radius:.6rem; padding:.7rem .85rem; appearance:none}
 #student::placeholder {color:#687a8f}
 #student[aria-invalid=true] {border-color:#b52032}
@@ -89,7 +98,7 @@ li.last {background:#f0fbf8; box-shadow:inset 3px 0 #13917d}
   .skyline {display:none}
   .intro {padding:1.8rem 0 1.5rem}
   form {display:flex; flex-direction:column; gap:1rem; align-items:stretch}
-  .paper {display:contents}
+  aside.paper {display:contents}
   .paper .skip {display:none}
   .identity,.download {background:white; border:1px solid var(--line); border-radius:1rem; padding:1.25rem 1.4rem}
   .download {order:2}
@@ -110,7 +119,7 @@ li.last {background:#f0fbf8; box-shadow:inset 3px 0 #13917d}
   .eyebrow {font-size:.75rem}
   .identity,.download,.tools {padding:1rem}
   .tools {padding-top:.68rem}
-  .identity label {font-size:1rem; margin-bottom:.48rem}
+  .identity label,#cycles legend {font-size:1rem; margin-bottom:.48rem}
   .ranking,.identity,.download {border-radius:.95rem}
   .undo,.end {font-size:.88rem}
   h2 {font-size:1.07rem}
