@@ -19,7 +19,6 @@ const empresasFEM = [
   "Globalfisio",
   "Automanize / Nize",
   "ICAMUR",
-  "Ayuntamiento de Los Alcázares",
   "NaviLens",
   "Visión Solutions",
   "DigitalDot",
@@ -27,6 +26,7 @@ const empresasFEM = [
   "Spano Asesores",
   "h&k",
   "Nedatec",
-  "Ayuntamiento de Cartagena"
+  "Ayuntamiento de Cartagena",
+  "Ayuntamiento de Los Alcázares"
 ];
 
