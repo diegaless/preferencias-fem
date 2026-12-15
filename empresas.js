@@ -28,6 +28,7 @@ const empresasFEM = [
   "Nedatec",
   "Ayuntamiento de Cartagena",
   "Capgemini (solo si tienes francés)",
+  "SEIDOR",
   "Ayuntamiento de Los Alcázares"
 ];
 
