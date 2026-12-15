@@ -177,4 +177,116 @@
       submit.disabled = false;
     }
   });
+
+  // School-account proof is established by the restricted Apps Script popup, not by the public page.
+  const deliveryDialog = byId('fem-delivery');
+  const deliveryStatus = byId('fem-delivery-status');
+  const deliveryEndpoint = 'https://script.google.com/a/macros/colegiomiralmonte.es/s/AKfycbzEXeG84xQHgs87LvHI7g1LVOZydxBS53xV2J0_8iuTsEu6YJ0H4YHbV04BfQ08H-Dk/exec';
+  const deliveryProtocol = 'miralmonte-fem-v1';
+  const cycleButtons = Array.from(deliveryDialog.querySelectorAll('[data-fem-cycle]'));
+  const cancelDelivery = byId('fem-delivery-cancel');
+  const manualDelivery = byId('fem-delivery-manual');
+  let manualOnce = false;
+  let deliveryDraft = null;
+  let deliveryBusy = false;
+  function setDeliveryBusy(busy) {
+    deliveryBusy = busy;
+    [...cycleButtons, cancelDelivery, manualDelivery].forEach(b => b.disabled = busy);
+  }
+  form.addEventListener('submit', event => {
+    if (manualOnce) { manualOnce = false; return; }
+    const name = input.value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().replace(/\s+/gu, ' ');
+    if (!/\p{L}/u.test(name) || !reviewed.checked || order.length !== total ||
+        new Set(order).size !== total || order.some(n => !rows.has(n))) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    deliveryDraft = {name, order:[...order], nonce:crypto.randomUUID()};
+    showResult();
+    deliveryStatus.textContent = '';
+    deliveryDialog.showModal();
+  }, true);
+  cancelDelivery.addEventListener('click', () => { if (!deliveryBusy) deliveryDialog.close(); });
+  deliveryDialog.addEventListener('cancel', event => { if (deliveryBusy) event.preventDefault(); });
+  manualDelivery.addEventListener('click', () => {
+    if (deliveryBusy) return;
+    deliveryDialog.close();
+    if (deliveryDraft?.pdf) {
+      showResult('El PDF ya se descargó. Si el envío automático no se confirmó, puedes entregarlo manualmente.');
+      const a = document.createElement('a');
+      a.href = 'https://docs.google.com/forms/d/e/1FAIpQLSc5S5G_TIuLWZVayJejOwrBmzfn2OpsXIOfe5QPwejl9sLJ_Q/viewform';
+      a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Abrir formulario de entrega';
+      result.append(' ', a);
+    } else {
+      manualOnce = true; form.requestSubmit();
+    }
+  });
+  for (const button of cycleButtons) button.addEventListener('click', () => {
+    if (deliveryBusy || !deliveryDraft) return;
+    const d = deliveryDraft;
+    const cycle = button.dataset.femCycle;
+    if (d.cycle && d.cycle !== cycle) {
+      deliveryStatus.textContent = 'Reintenta con el mismo ciclo o cancela para empezar otra entrega.';
+      return;
+    }
+    const popup = window.open(deliveryEndpoint + '?bridge=' + encodeURIComponent(d.nonce),
+      '_blank', 'popup,width=560,height=500');
+    if (!popup) {
+      deliveryStatus.textContent = 'El navegador ha bloqueado la ventana de Google. Permítela para entregar o elige «Solo descargar».';
+      return;
+    }
+    d.cycle = cycle;
+    try {
+      if (!d.pdf) {
+        const bytes = createFEMpdf(d.name, d.order);
+        let raw = ''; for (const byte of bytes) raw += String.fromCharCode(byte);
+        d.pdf = btoa(raw);
+        const objectUrl = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+        const downloadLink = document.createElement('a');
+        downloadLink.href = objectUrl;
+        downloadLink.download = 'Preferencias-FEM-' + d.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0,80) + '.pdf';
+        document.body.append(downloadLink); downloadLink.click(); downloadLink.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      }
+    } catch (error) {
+      try { popup.close(); } catch {}
+      deliveryStatus.textContent = 'No se pudo preparar el PDF. Cancela y vuelve a intentarlo.';
+      return;
+    }
+    setDeliveryBusy(true);
+    deliveryStatus.textContent = 'Verificando tu cuenta del colegio y enviando el PDF…';
+    let receiver = null;
+    let receiverOrigin = null;
+    let timer = null;
+    const finish = (ok, message) => {
+      if (timer !== null) clearTimeout(timer);
+      window.removeEventListener('message', receive);
+      try { popup.close(); } catch {}
+      setDeliveryBusy(false);
+      if (ok) {
+        deliveryDialog.close();
+        showResult('PDF recibido correctamente en ' + cycle + '. Ya está entregado.');
+        deliveryDraft = null;
+      } else {
+        deliveryStatus.textContent = message;
+      }
+    };
+    const receive = event => {
+      const m = event.data;
+      if (!m || m.mode !== deliveryProtocol || m.nonce !== d.nonce ||
+          !/^https:\/\/[a-z\d-]+-script\.googleusercontent\.com$/.test(event.origin)) return;
+      try { if (event.source.top !== popup) return; } catch { return; }
+      if (m.type === 'ready' && !receiver) {
+        receiver = event.source; receiverOrigin = event.origin;
+        receiver.postMessage({mode:deliveryProtocol, nonce:d.nonce, type:'save',
+          cycle, name:d.name, pdf:d.pdf}, receiverOrigin);
+        return;
+      }
+      if (event.source !== receiver || event.origin !== receiverOrigin) return;
+      if (m.type === 'saved') finish(true);
+      if (m.type === 'failed') finish(false,'Tu copia se ha descargado. No se pudo confirmar la entrega; reintenta con el mismo ciclo o usa «Solo descargar».');
+    };
+    window.addEventListener('message', receive);
+    timer = setTimeout(() => finish(false,'Tu copia se ha descargado. La entrega no se ha confirmado. Revisa tu cuenta del colegio y reintenta.'),120000);
+  });
+
 })();
