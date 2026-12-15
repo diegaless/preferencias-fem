@@ -20,6 +20,11 @@ const empresasFEM = [
   "Automanize / Nize",
   "ICAMUR",
   "Ayuntamiento de Los Alcázares",
-  "NaviLens"
+  "NaviLens",
+  "Visión Solutions",
+  "DigitalDot",
+  "Movildata",
+  "Spano Asesores",
+  "h&k"
 ];
 
