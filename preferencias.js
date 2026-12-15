@@ -164,7 +164,7 @@
       link.click();
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-      showResult('PDF generado con las ' + total + ' empresas. Si se abre en otra pestaña, guárdalo desde allí.');
+      showResult('PDF generado con las ' + total + ' empresas. Si se abre en otra pestaña, guárdalo desde allí. Entrega el PDF de preferencias en la carpeta de tu ciclo (ALUMNOS DAM o ALUMNOS DAW) cuando tu tutor te dé acceso.');
     } catch (e) {
       showResult('No se pudo crear el PDF. Prueba en otro navegador o avisa a tu tutor.', true);
     } finally {
