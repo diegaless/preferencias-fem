@@ -164,7 +164,13 @@
       link.click();
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-      showResult('PDF generado con las ' + total + ' empresas. Si se abre en otra pestaña, guárdalo desde allí. Entrega el PDF de preferencias en la carpeta de tu ciclo (ALUMNOS DAM o ALUMNOS DAW) cuando tu tutor te dé acceso.');
+      showResult('PDF generado con las ' + total + ' empresas. Si se abre en otra pestaña, guárdalo desde allí. Entra con tu cuenta del colegio, elige DAM o DAW y adjunta el PDF.');
+      const delivery = document.createElement('a');
+      delivery.href = 'https://docs.google.com/forms/d/e/1FAIpQLSc5S5G_TIuLWZVayJejOwrBmzfn2OpsXIOfe5QPwejl9sLJ_Q/viewform';
+      delivery.target = '_blank';
+      delivery.rel = 'noopener noreferrer';
+      delivery.textContent = 'Entregar PDF (DAM o DAW)';
+      result.append(' ', delivery);
     } catch (e) {
       showResult('No se pudo crear el PDF. Prueba en otro navegador o avisa a tu tutor.', true);
     } finally {
