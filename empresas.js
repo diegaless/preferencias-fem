@@ -19,5 +19,7 @@ const empresasFEM = [
   "Globalfisio",
   "Automanize / Nize",
   "ICAMUR",
-  "Ayuntamiento de Los Alcázares"
+  "Ayuntamiento de Los Alcázares",
+  "NaviLens"
 ];
+
