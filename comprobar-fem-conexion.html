@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Prueba de conexión FEM</title><button id="go">Probar conexión sin subir archivos</button><p id="out" role="status">Sin probar.</p><script>
+const endpoint="https://script.google.com/a/macros/colegiomiralmonte.es/s/AKfycbzEXeG84xQHgs87LvHI7g1LVOZydxBS53xV2J0_8iuTsEu6YJ0H4YHbV04BfQ08H-Dk/exec",mode='miralmonte-fem-v1',out=document.getElementById('out');
+document.getElementById('go').onclick=()=>{
+ const nonce=crypto.randomUUID(); const w=window.open(endpoint+'?bridge='+encodeURIComponent(nonce),'_blank','popup,width=520,height=450');
+ if(!w){out.textContent='El navegador ha bloqueado la ventana.';return;}
+ out.textContent='Esperando a Google…';
+ let peer=null;
+ function receive(e){
+  const d=e.data;
+  if(!d||d.mode!==mode||d.nonce!==nonce||!/^https:\/\/[a-z\d-]+-script\.googleusercontent\.com$/.test(e.origin))return;
+  try{if(e.source.top!==w)return;}catch{return;}
+  if(d.type==='ready'){peer=e.source;peer.postMessage({mode,nonce,type:'probe'},e.origin);}
+  if(d.type==='probe-ok'&&e.source===peer){clearTimeout(timer);removeEventListener('message',receive);out.textContent='Conexión confirmada; ningún archivo enviado.';try{w.close()}catch{}}
+ }
+ addEventListener('message',receive);
+ const timer=setTimeout(()=>{removeEventListener('message',receive);out.textContent='Google no devolvió la conexión; no se ha enviado nada.';},25000);
+};
+</script>
