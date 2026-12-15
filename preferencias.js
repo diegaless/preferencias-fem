@@ -32,7 +32,7 @@
     return;
   }
   const total = companies.length;
-  const initial = [...companies].sort((a,b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+  const initial = [...companies];
   const rows = new Map();
   const snapshots = [];
   let order = [...initial];
