@@ -25,6 +25,7 @@ const empresasFEM = [
   "DigitalDot",
   "Movildata",
   "Spano Asesores",
-  "h&k"
+  "h&k",
+  "Nedatec"
 ];
 
