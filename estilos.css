@@ -50,6 +50,7 @@ form {display:grid; grid-template-columns:minmax(0,1.9fr) minmax(20rem,1fr); gri
 .cycle-options input {accent-color:var(--green); width:1.15rem; height:1.15rem; margin:0; cursor:pointer}
 .cycle-options label:has(:checked) {color:var(--green); background:var(--mint); border-color:var(--green)}
 #cycles[aria-invalid=true] label {border-color:#b52032}
+.delivery-help {font-size:.875rem; color:var(--muted); margin-top:.75rem}
 .school-hint {font-size:.875rem; color:#b42318; margin-top:.75rem}
 .surname-label {margin-top:1rem}
 .identity input {width:100%; min-height:3.1rem; border:1px solid #afbfce; background:white; border-radius:.6rem; padding:.7rem .85rem; appearance:none}
