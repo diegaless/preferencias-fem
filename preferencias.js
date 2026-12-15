@@ -3,6 +3,7 @@
   const byId = id => document.getElementById(id);
   const form = byId('sheet');
   const input = byId('student');
+  const surname = byId('surname');
   const reviewed = byId('reviewed');
   const cycles = byId('cycles');
   const status = byId('rank-status');
@@ -25,7 +26,7 @@
   mobile.addEventListener('change', adaptLayout);
 
   const companies = typeof empresasFEM === 'undefined' ? [] : empresasFEM;
-  if (!cycles || !companies.length || companies.some(x => typeof x !== 'string' || !x.trim()) ||
+  if (!cycles || !surname || !companies.length || companies.some(x => typeof x !== 'string' || !x.trim()) ||
       new Set(companies.map(x => x.trim().toLocaleLowerCase('es'))).size !== companies.length ||
       typeof createFEMpdf !== 'function') {
     fatal.hidden = false;
@@ -55,8 +56,9 @@
     result.textContent = message;
     result.classList.toggle('error', failed);
   }
-  input.addEventListener('input', () => {
+  for (const field of [input, surname]) field.addEventListener('input', () => {
     error(input, 'name-error');
+    error(surname, 'surname-error');
     showResult();
   });
   cycles.addEventListener('change', () => {
@@ -151,7 +153,7 @@
 
   function setDeliveryBusy(busy) {
     deliveryBusy = busy;
-    submit.disabled = input.disabled = reviewed.disabled = cycles.disabled = busy;
+    submit.disabled = input.disabled = surname.disabled = reviewed.disabled = cycles.disabled = busy;
     rankSection.inert = busy;
   }
 
@@ -190,19 +192,29 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
+  function cleanNamePart(value) {
+    return value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\u115f\u1160\u3164\uffa0]/g, '').trim().replace(/\s+/gu, ' ');
+  }
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (deliveryBusy) return;
-    const name = input.value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\u115f\u1160\u3164\uffa0]/g, '').trim().replace(/\s+/gu, ' ');
+    const givenName = cleanNamePart(input.value);
+    const familyName = cleanNamePart(surname.value);
+    const name = givenName + ' ' + familyName;
     const cycle = cycles.querySelector('input[name="cycle"]:checked')?.value;
-    const validName = /\p{L}/u.test(name) && name.length <= input.maxLength;
+    const validName = /\p{L}/u.test(givenName);
+    const validSurname = /\p{L}/u.test(familyName);
+    const validLength = name.length <= 120;
     const validCycle = cycle === 'DAM' || cycle === 'DAW';
-    error(input, 'name-error', validName ? '' : 'Escribe tu nombre y apellidos.');
+    error(input, 'name-error', validName ? '' : 'Escribe tu nombre.');
+    error(surname, 'surname-error', !validSurname ? 'Escribe al menos un apellido.'
+      : validName && !validLength ? 'Nombre y apellidos pueden tener hasta 120 caracteres en total.' : '');
     error(cycles, 'cycle-error', validCycle ? '' : 'Elige DAM o DAW para entregar tu PDF.');
     error(reviewed, 'review-error', reviewed.checked ? '' : 'Revisa la lista y marca la casilla para confirmar el orden.');
     showResult();
-    if (!validName || !validCycle || !reviewed.checked) {
-      const firstError = !validName ? input : !validCycle ? cycles.querySelector('input') : reviewed;
+    if (!validName || !validSurname || !validLength || !validCycle || !reviewed.checked) {
+      const firstError = !validName ? input : !validSurname || !validLength ? surname : !validCycle ? cycles.querySelector('input') : reviewed;
       firstError.focus();
       firstError.scrollIntoView({block:'center'});
       return;
@@ -212,7 +224,8 @@
       return;
     }
 
-    input.value = name;
+    input.value = givenName;
+    surname.value = familyName;
     setDeliveryBusy(true);
     let d;
     try {

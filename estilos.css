@@ -51,9 +51,10 @@ form {display:grid; grid-template-columns:minmax(0,1.9fr) minmax(20rem,1fr); gri
 .cycle-options label:has(:checked) {color:var(--green); background:var(--mint); border-color:var(--green)}
 #cycles[aria-invalid=true] label {border-color:#b52032}
 .school-hint {font-size:.875rem; color:var(--muted); margin-top:.75rem}
-#student {width:100%; min-height:3.1rem; border:1px solid #afbfce; background:white; border-radius:.6rem; padding:.7rem .85rem; appearance:none}
-#student::placeholder {color:#687a8f}
-#student[aria-invalid=true] {border-color:#b52032}
+.surname-label {margin-top:1rem}
+.identity input {width:100%; min-height:3.1rem; border:1px solid #afbfce; background:white; border-radius:.6rem; padding:.7rem .85rem; appearance:none}
+.identity input::placeholder {color:#687a8f}
+.identity input[aria-invalid=true] {border-color:#b52032}
 input,select {scroll-margin-block:5rem}
 .verify {display:flex; gap:.7rem; align-items:flex-start; font-size:.96rem; line-height:1.45}
 .verify input {flex:none; accent-color:var(--green); width:1.25rem; height:1.25rem; margin:.12rem 0 0}
