@@ -91,12 +91,12 @@
       down.setAttribute('aria-disabled', String(i === total - 1));
       row.classList.toggle('last', name === highlight);
     });
-    const alphabetical = order.every((name, i) => initial[i] === name);
-    status.textContent = alphabetical
-      ? 'Orden inicial: alfabético'
+    const isInitialOrder = order.every((name, i) => initial[i] === name);
+    status.textContent = isInitialOrder
+      ? 'Orden inicial del centro'
       : 'Primera opción: ' + order[0];
     undo.disabled = !snapshots.length;
-    reset.disabled = alphabetical;
+    reset.disabled = isInitialOrder;
     reviewed.checked = false;
     error(reviewed, 'review-error');
     showResult();
@@ -131,7 +131,7 @@
     remember();
     order = [...initial];
     refresh();
-    live.textContent = 'Orden alfabético restablecido. Puedes deshacer este cambio.';
+    live.textContent = 'Orden inicial restablecido. Puedes deshacer este cambio.';
     undo.focus();
   });
   refresh();
@@ -148,7 +148,7 @@
       return;
     }
     if (order.length !== total || new Set(order).size !== total || order.some(n => !rows.has(n))) {
-      showResult('El orden está incompleto. Vuelve al orden alfabético y revisa las empresas.', true);
+      showResult('El orden está incompleto. Vuelve al orden inicial y revisa las empresas.', true);
       return;
     }
     input.value = name;
